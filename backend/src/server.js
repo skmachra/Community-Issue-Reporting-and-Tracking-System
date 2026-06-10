@@ -22,7 +22,14 @@ app.use(
     "/api/reports",
     require("./routes/reportRoutes")
 );
-
+app.use(
+    "/api/admin",
+    require("./routes/adminRoutes")
+);
+app.use(
+    "/api/public",
+    require("./routes/publicRoutes")
+);
 app.listen(process.env.PORT || 5000, () => {
     console.log(
         `Server running on port ${

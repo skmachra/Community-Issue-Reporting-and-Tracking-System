@@ -1,4 +1,5 @@
 const Report = require("../models/Report");
+const ReportUpdate = require("../models/ReportUpdate");
 
 const createReport = async (
     req,
@@ -27,6 +28,14 @@ const createReport = async (
                 createdBy:
                     req.user.id,
             });
+
+        await ReportUpdate.create({
+            reportId: report._id,
+            status: "Pending",
+            note: "Complaint created",
+            updatedBy:
+                req.user.id,
+        });
 
         res.status(201).json(
             report
@@ -59,7 +68,49 @@ const getMyReports =
         }
     };
 
+const getReportById =
+    async (req, res) => {
+        try {
+            const report =
+                await Report.findById(
+                    req.params.id
+                );
+
+            if (!report) {
+                return res
+                    .status(
+                        404
+                    )
+                    .json({
+                        message:
+                            "Report not found",
+                    });
+            }
+
+            const updates =
+                await ReportUpdate.find(
+                    {
+                        reportId:
+                            report._id,
+                    }
+                ).sort({
+                    createdAt: 1,
+                });
+
+            res.json({
+                report,
+                updates,
+            });
+        } catch (error) {
+            res.status(500).json({
+                message:
+                    error.message,
+            });
+        }
+    };
+
 module.exports = {
     createReport,
     getMyReports,
+    getReportById,
 };
