@@ -66,6 +66,14 @@ const reportSchema = new mongoose.Schema(
             type: Number,
             default: 0,
         },
+        slaDeadline: {
+            type: Date,
+        },
+
+        isEscalated: {
+            type: Boolean,
+            default: false,
+        },
 
         createdBy: {
             type: mongoose.Schema.Types.ObjectId,
