@@ -37,6 +37,12 @@ export default function Home() {
 >
     My Reports
 </a>
+<a
+    href="/dashboard"
+    className="underline"
+>
+    Public Dashboard
+</a>
 
                     <button
                         onClick={

@@ -42,9 +42,7 @@ export default function MyReports() {
                             report
                         ) => (
                             <div
-                                key={
-                                    report._id
-                                }
+                                key={report._id}
                                 className="border rounded-lg overflow-hidden"
                             >
                                 <img
@@ -57,22 +55,23 @@ export default function MyReports() {
 
                                 <div className="p-4">
                                     <h2 className="font-bold">
-                                        {
-                                            report.title
-                                        }
+                                        {report.title}
                                     </h2>
 
                                     <p className="text-sm text-gray-500">
-                                        {
-                                            report.category
-                                        }
+                                        {report.category}
                                     </p>
 
                                     <span className="inline-block mt-2 px-3 py-1 rounded bg-gray-100">
-                                        {
-                                            report.status
-                                        }
+                                        {report.status}
                                     </span>
+
+                                    <a
+                                        href={`/report/${report._id}`}
+                                        className="block mt-3 text-blue-600"
+                                    >
+                                        View Details
+                                    </a>
                                 </div>
                             </div>
                         )
