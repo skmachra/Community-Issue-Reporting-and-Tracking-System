@@ -38,6 +38,7 @@ const getDashboardData = async (
 
         const categories =
             {};
+        const wardStats = {};
 
         reports.forEach(
             (report) => {
@@ -51,6 +52,55 @@ const getDashboardData = async (
                     ] || 0) + 1;
             }
         );
+        reports.forEach(
+    (report) => {
+        const ward =
+            report.ward ||
+            "Unassigned";
+
+        if (
+            !wardStats[ward]
+        ) {
+            wardStats[ward] = {
+                total: 0,
+                resolved: 0,
+            };
+        }
+
+        wardStats[ward]
+            .total++;
+
+        if (
+            report.status ===
+            "Resolved"
+        ) {
+            wardStats[
+                ward
+            ].resolved++;
+        }
+    }
+);
+const wardPerformance =
+    Object.entries(
+        wardStats
+    ).map(
+        ([ward, data]) => ({
+            ward,
+
+            total:
+                data.total,
+
+            resolved:
+                data.resolved,
+
+            rate:
+                Math.round(
+                    (data.resolved /
+                        data.total) *
+                        100
+                ) || 0,
+        })
+    );
 
         res.json({
             total,
@@ -59,6 +109,7 @@ const getDashboardData = async (
             escalated,
             categories,
             reports,
+            wardPerformance,
         });
     } catch (error) {
         res.status(500).json({

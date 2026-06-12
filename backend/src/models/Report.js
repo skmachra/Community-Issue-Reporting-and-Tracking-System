@@ -74,6 +74,10 @@ const reportSchema = new mongoose.Schema(
             type: Boolean,
             default: false,
         },
+        ward: {
+            type: String,
+            default: "",
+        },
 
         createdBy: {
             type: mongoose.Schema.Types.ObjectId,

@@ -44,6 +44,7 @@ const updateReportStatus =
                 status,
                 note,
                 proofImage,
+                ward,
             } = req.body;
 
             const report =
@@ -64,6 +65,8 @@ const updateReportStatus =
 
             report.status =
                 status;
+
+            report.ward = ward;
 
             await report.save();
 

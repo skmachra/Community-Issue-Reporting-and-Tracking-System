@@ -99,6 +99,30 @@ export default function DashboardPage() {
                         ))}
                     </div>
                 </div>
+                <div className="bg-white border rounded-2xl p-6">
+                    <h2 className="font-semibold mb-4">Ward Resolution Performance</h2>
+
+                    <div className="space-y-4">
+                        {data.wardPerformance?.map((ward) => (
+                            <div key={ward.ward}>
+                                <div className="flex justify-between mb-1">
+                                    <span>{ward.ward}</span>
+
+                                    <span>{ward.rate}%</span>
+                                </div>
+
+                                <div className="h-2 bg-gray-200 rounded-full">
+                                    <div
+                                        className="h-2 bg-blue-600 rounded-full"
+                                        style={{
+                                            width: `${ward.rate}%`,
+                                        }}
+                                    />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
             </div>
 
             <div className="bg-white border rounded-2xl p-6">
