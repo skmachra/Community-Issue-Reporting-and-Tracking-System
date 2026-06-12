@@ -1,13 +1,10 @@
 "use client";
 
 import { useState } from "react";
-
 import { useRouter } from "next/navigation";
-
 import toast from "react-hot-toast";
 
 import api from "@/lib/api";
-
 import ProtectedRoute from "@/components/ProtectedRoute";
 
 export default function ReportPage() {
@@ -16,6 +13,8 @@ export default function ReportPage() {
     const [loading, setLoading] = useState(false);
 
     const [image, setImage] = useState(null);
+
+    const [preview, setPreview] = useState("");
 
     const [form, setForm] = useState({
         title: "",
@@ -33,6 +32,7 @@ export default function ReportPage() {
             "upload_preset",
             process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET,
         );
+
         const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 
         const res = await fetch(
@@ -55,7 +55,9 @@ export default function ReportPage() {
             setLoading(true);
 
             if (!image) {
-                return toast.error("Upload image");
+                toast.error("Please upload an image");
+
+                return;
             }
 
             const imageUrl = await uploadImage();
@@ -73,16 +75,17 @@ export default function ReportPage() {
                 });
 
                 if (res.data.duplicate) {
-                    toast.success("Duplicate issue found. Supported existing report.");
+                    toast.success("Existing complaint supported");
+
                     return router.push("/my-reports");
                 }
 
-                toast.success("Complaint Submitted");
+                toast.success("Complaint submitted successfully");
 
                 router.push("/my-reports");
             });
-        } catch (error) {
-            toast.error("Failed to submit");
+        } catch {
+            toast.error("Failed to submit complaint");
         } finally {
             setLoading(false);
         }
@@ -90,86 +93,146 @@ export default function ReportPage() {
 
     return (
         <ProtectedRoute>
-            <div className="max-w-2xl mx-auto p-6">
-                <h1 className="text-3xl font-bold mb-6">Report Issue</h1>
+            <div className="max-w-3xl mx-auto p-6">
+                <div className="bg-white border rounded-2xl p-8">
+                    <div className="mb-8">
+                        <h1 className="text-2xl font-semibold">Report Issue</h1>
 
-                <form onSubmit={handleSubmit} className="space-y-4">
-                    <input
-                        placeholder="Title"
-                        className="w-full border p-3 rounded"
-                        value={form.title}
-                        onChange={(e) =>
-                            setForm({
-                                ...form,
-                                title: e.target.value,
-                            })
-                        }
-                    />
+                        <p className="text-gray-500 mt-2">
+                            Submit details about a civic issue in your area.
+                        </p>
+                    </div>
 
-                    <textarea
-                        placeholder="Description"
-                        className="w-full border p-3 rounded"
-                        value={form.description}
-                        onChange={(e) =>
-                            setForm({
-                                ...form,
-                                description: e.target.value,
-                            })
-                        }
-                    />
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                        <div>
+                            <label className="block text-sm font-medium mb-2">
+                                Issue Title
+                            </label>
 
-                    <select
-                        className="w-full border p-3 rounded"
-                        value={form.category}
-                        onChange={(e) =>
-                            setForm({
-                                ...form,
-                                category: e.target.value,
-                            })
-                        }
-                    >
-                        <option value="">Select Category</option>
+                            <input
+                                value={form.title}
+                                onChange={(e) =>
+                                    setForm({
+                                        ...form,
+                                        title: e.target.value,
+                                    })
+                                }
+                                placeholder="Briefly describe the issue"
+                                className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                            />
+                        </div>
 
-                        <option>Garbage</option>
+                        <div>
+                            <label className="block text-sm font-medium mb-2">
+                                Description
+                            </label>
 
-                        <option>Pothole</option>
+                            <textarea
+                                rows={5}
+                                value={form.description}
+                                onChange={(e) =>
+                                    setForm({
+                                        ...form,
+                                        description: e.target.value,
+                                    })
+                                }
+                                placeholder="Provide more details about the issue"
+                                className="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none resize-none"
+                            />
+                        </div>
 
-                        <option>Streetlight</option>
+                        <div>
+                            <label className="block text-sm font-medium mb-2">Category</label>
 
-                        <option>Open Manhole</option>
+                            <select
+                                value={form.category}
+                                onChange={(e) =>
+                                    setForm({
+                                        ...form,
+                                        category: e.target.value,
+                                    })
+                                }
+                                className="w-full border border-gray-300 rounded-xl px-4 py-3 cursor-pointer focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                            >
+                                <option value="">Select category</option>
 
-                        <option>Encroachment</option>
+                                <option>Garbage</option>
 
-                        <option>Public Safety</option>
-                    </select>
+                                <option>Pothole</option>
 
-                    <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => setImage(e.target.files[0])}
-                    />
+                                <option>Streetlight</option>
 
-                    <label className="flex gap-2">
-                        <input
-                            type="checkbox"
-                            checked={form.anonymous}
-                            onChange={(e) =>
-                                setForm({
-                                    ...form,
-                                    anonymous: e.target.checked,
-                                })
-                            }
-                        />
-                        Anonymous Report
-                    </label>
+                                <option>Open Manhole</option>
 
-                    <button
-                        disabled={loading}
-                        className="bg-black text-white px-6 py-3 rounded"
-                    >
-                        {loading ? "Submitting..." : "Submit"}
-                    </button>
-                </form>
+                                <option>Encroachment</option>
+
+                                <option>Public Safety</option>
+
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-medium mb-2">
+                                Upload Photo
+                            </label>
+
+                            <input
+                                type="file"
+                                accept="image/*"
+                                className="w-full border border-gray-300 rounded-xl px-4 py-3 cursor-pointer"
+                                onChange={(e) => {
+                                    const file = e.target.files[0];
+
+                                    setImage(file);
+
+                                    if (file) {
+                                        setPreview(URL.createObjectURL(file));
+                                    }
+                                }}
+                            />
+
+                            {preview && (
+                                <img
+                                    src={preview}
+                                    alt=""
+                                    className="mt-4 h-48 w-full object-cover rounded-xl border"
+                                />
+                            )}
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                            <input
+                                type="checkbox"
+                                checked={form.anonymous}
+                                onChange={(e) =>
+                                    setForm({
+                                        ...form,
+                                        anonymous: e.target.checked,
+                                    })
+                                }
+                                className="cursor-pointer"
+                            />
+
+                            <label className="text-sm text-gray-700">
+                                Submit anonymously
+                            </label>
+                        </div>
+
+                        <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 text-sm text-blue-700">
+                            Your current location will be captured automatically when the
+                            report is submitted.
+                        </div>
+
+                        <button
+                            type="submit"
+                            disabled={loading}
+                            className="w-full bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 transition cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
+                        >
+                            {loading ? "Submitting Complaint..." : "Submit Complaint"}
+                        </button>
+                    </form>
+                </div>
             </div>
         </ProtectedRoute>
     );

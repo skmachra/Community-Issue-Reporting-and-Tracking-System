@@ -1,186 +1,134 @@
 "use client";
 
-import {
-    useEffect,
-    useState,
-} from "react";
+import { useEffect, useState } from "react";
 
 import dynamic from "next/dynamic";
 
 import api from "@/lib/api";
 
-const IssueMap =
-    dynamic(
-        () =>
-            import(
-                "@/components/dashboard/IssueMap"
-            ),
-        {
-            ssr: false,
-        }
-    );
+const IssueMap = dynamic(() => import("@/components/dashboard/IssueMap"), {
+    ssr: false,
+});
 
 export default function DashboardPage() {
-    const [data, setData] =
-        useState(null);
+    const [data, setData] = useState(null);
 
     useEffect(() => {
-        const load =
-            async () => {
-                const res =
-                    await api.get(
-                        "/public/dashboard"
-                    );
+        const load = async () => {
+            const res = await api.get("/public/dashboard");
 
-                setData(
-                    res.data
-                );
-            };
+            setData(res.data);
+        };
 
         load();
     }, []);
 
-    if (!data)
+    if (!data) {
         return (
-            <div>
-                Loading...
+            <div className="max-w-7xl mx-auto p-6">
+                <div className="animate-pulse space-y-4">
+                    <div className="h-8 w-56 bg-gray-200 rounded" />
+
+                    <div className="grid md:grid-cols-4 gap-4">
+                        {[1, 2, 3, 4].map((item) => (
+                            <div key={item} className="h-28 bg-gray-200 rounded-2xl" />
+                        ))}
+                    </div>
+                </div>
             </div>
         );
+    }
 
     const resolutionRate =
-        data.total === 0
-            ? 0
-            : Math.round(
-                  (data.resolved /
-                      data.total) *
-                      100
-              );
+        data.total === 0 ? 0 : Math.round((data.resolved / data.total) * 100);
 
     return (
         <div className="max-w-7xl mx-auto p-6">
-            <h1 className="text-4xl font-bold mb-8">
-                Public Dashboard
-            </h1>
+            <div className="mb-8">
+                <h1 className="text-3xl font-semibold">Public Dashboard</h1>
 
-            <div className="grid md:grid-cols-4 gap-5 mb-8">
-                <Card
-                    title="Total"
-                    value={
-                        data.total
-                    }
-                />
-
-                <Card
-                    title="Resolved"
-                    value={
-                        data.resolved
-                    }
-                />
-
-                <Card
-                    title="Pending"
-                    value={
-                        data.pending
-                    }
-                />
-
-                <Card
-                    title="Escalated"
-                    value={
-                        data.escalated
-                    }
-                />
-            </div>
-
-            <div className="bg-white border rounded-lg p-6 mb-8">
-                <h2 className="text-2xl font-bold mb-4">
-                    Resolution Rate
-                </h2>
-
-                <div className="w-full bg-gray-200 rounded-full h-6">
-                    <div
-                        className="bg-green-500 h-6 rounded-full"
-                        style={{
-                            width: `${resolutionRate}%`,
-                        }}
-                    />
-                </div>
-
-                <p className="mt-2">
-                    {
-                        resolutionRate
-                    }
-                    %
+                <p className="text-gray-500 mt-1">
+                    Transparency and issue tracking overview.
                 </p>
             </div>
 
-            <div className="bg-white border rounded-lg p-6 mb-8">
-                <h2 className="text-2xl font-bold mb-4">
-                    Category
-                    Breakdown
-                </h2>
+            <div className="grid md:grid-cols-4 gap-5 mb-8">
+                <StatCard title="Total Reports" value={data.total} />
 
-                <div className="space-y-3">
-                    {Object.entries(
-                        data.categories
-                    ).map(
-                        (
-                            [
-                                category,
-                                count,
-                            ]
-                        ) => (
-                            <div
-                                key={
-                                    category
-                                }
-                                className="flex justify-between"
-                            >
-                                <span>
-                                    {
-                                        category
-                                    }
-                                </span>
+                <StatCard title="Resolved" value={data.resolved} color="green" />
 
-                                <span>
-                                    {
-                                        count
-                                    }
-                                </span>
+                <StatCard title="Pending" value={data.pending} color="yellow" />
+
+                <StatCard title="Escalated" value={data.escalated} color="red" />
+            </div>
+
+            <div className="grid lg:grid-cols-3 gap-6 mb-8">
+                <div className="lg:col-span-2 bg-white border rounded-2xl p-6">
+                    <div className="flex justify-between mb-3">
+                        <h2 className="font-semibold">Resolution Rate</h2>
+
+                        <span className="font-semibold text-green-600">
+                            {resolutionRate}%
+                        </span>
+                    </div>
+
+                    <div className="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+                        <div
+                            className="h-full bg-green-500 rounded-full"
+                            style={{
+                                width: `${resolutionRate}%`,
+                            }}
+                        />
+                    </div>
+
+                    <p className="text-sm text-gray-500 mt-3">
+                        Percentage of complaints successfully resolved.
+                    </p>
+                </div>
+
+                <div className="bg-white border rounded-2xl p-6">
+                    <h2 className="font-semibold mb-4">Categories</h2>
+
+                    <div className="space-y-3">
+                        {Object.entries(data.categories).map(([category, count]) => (
+                            <div key={category} className="flex justify-between text-sm">
+                                <span>{category}</span>
+
+                                <span className="font-medium">{count}</span>
                             </div>
-                        )
-                    )}
+                        ))}
+                    </div>
                 </div>
             </div>
 
-            <div className="bg-white border rounded-lg p-6">
-                <h2 className="text-2xl font-bold mb-4">
-                    Issue Map
-                </h2>
+            <div className="bg-white border rounded-2xl p-6">
+                <h2 className="font-semibold mb-4">Issue Locations</h2>
 
-                <IssueMap
-                    reports={
-                        data.reports
-                    }
-                />
+                <div className="overflow-hidden rounded-xl">
+                    <IssueMap reports={data.reports} />
+                </div>
             </div>
         </div>
     );
 }
 
-function Card({
-    title,
-    value,
-}) {
-    return (
-        <div className="border rounded-lg p-5">
-            <h3 className="text-gray-500">
-                {title}
-            </h3>
+function StatCard({ title, value, color = "blue" }) {
+    const colors = {
+        blue: "bg-blue-50 text-blue-600",
+        green: "bg-green-50 text-green-600",
+        yellow: "bg-yellow-50 text-yellow-600",
+        red: "bg-red-50 text-red-600",
+    };
 
-            <p className="text-3xl font-bold mt-2">
-                {value}
-            </p>
+    return (
+        <div className="bg-white border rounded-2xl p-5">
+            <div
+                className={`inline-flex px-3 py-1 rounded-lg text-sm font-medium ${colors[color]}`}
+            >
+                {title}
+            </div>
+
+            <div className="mt-4 text-3xl font-bold">{value}</div>
         </div>
     );
 }
