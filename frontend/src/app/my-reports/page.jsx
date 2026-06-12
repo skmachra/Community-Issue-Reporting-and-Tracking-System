@@ -65,7 +65,22 @@ export default function MyReports() {
                                     <span className="inline-block mt-2 px-3 py-1 rounded bg-gray-100">
                                         {report.status}
                                     </span>
-
+                                    <p className="mt-2 text-sm">
+                                        Supporters:
+                                        {" "}
+                                        {report.supportCount}
+                                    </p>
+                                    {report.isEscalated && (
+                                        <div className="mt-2 text-red-500 font-semibold">
+                                            Escalated
+                                            {" "}
+                                            (
+                                            {
+                                                report.escalationLevel
+                                            }
+                                            )
+                                        </div>
+                                    )}
                                     <a
                                         href={`/report/${report._id}`}
                                         className="block mt-3 text-blue-600"

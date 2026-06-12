@@ -84,7 +84,15 @@ export default function ReportDetails() {
                         }
                     </span>
                 </div>
-
+                {report.isEscalated && (
+                    <div className="mt-3 bg-red-100 text-red-600 px-3 py-2 rounded">
+                        Escalation Level:
+                        {" "}
+                        {
+                            report.escalationLevel
+                        }
+                    </div>
+                )}
                 <h2 className="text-2xl font-bold mt-8 mb-4">
                     Timeline
                 </h2>
