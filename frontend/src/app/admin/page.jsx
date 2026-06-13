@@ -221,7 +221,11 @@ function AdminCard({ report, refresh }) {
     const updateStatus = async () => {
         try {
             setLoading(true);
+            const rejectionStatuses = ["Rejected", "False Report", "Spam"];
 
+            if (rejectionStatuses.includes(newStatus) && !note.trim()) {
+                return toast.error("Reason is required");
+            }
             await api.put(`/admin/reports/${report._id}`, {
                 status: newStatus,
                 note,
@@ -335,6 +339,10 @@ function AdminCard({ report, refresh }) {
                                 <option>Resolved</option>
 
                                 <option>Closed</option>
+
+                                <option>False Report</option>
+
+                                <option>Spam</option>
                             </select>
                         </div>
 
