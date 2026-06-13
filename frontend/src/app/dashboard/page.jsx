@@ -124,7 +124,41 @@ export default function DashboardPage() {
                     </div>
                 </div>
             </div>
+            <div className="bg-white border rounded-2xl p-6 mb-8">
+                <h2 className="font-semibold mb-5">Recent Resolutions</h2>
 
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {data.recentResolved?.map((report) => (
+                        <div key={report._id} className="border rounded-xl overflow-hidden">
+                            <div className="grid grid-cols-2">
+                                <img
+                                    src={report.imageUrl}
+                                    alt=""
+                                    className="h-36 w-full object-cover"
+                                />
+
+                                <img
+                                    src={report.proofImage}
+                                    alt=""
+                                    className="h-36 w-full object-cover"
+                                />
+                            </div>
+
+                            <div className="p-4">
+                                <h3 className="font-medium">{report.title}</h3>
+
+                                <p className="text-sm text-gray-500 mt-1">{report.category}</p>
+
+                                <div className="mt-3 inline-flex px-3 py-1 rounded-lg bg-green-100 text-green-700 text-sm">
+                                    Resolved
+                                </div>
+
+                                <div className="mt-2 text-xs text-gray-500">Before → After</div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
             <div className="bg-white border rounded-2xl p-6">
                 <h2 className="font-semibold mb-4">Issue Locations</h2>
 

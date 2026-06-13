@@ -252,7 +252,7 @@ function AdminCard({ report, refresh }) {
                     <img
                         src={report.imageUrl}
                         alt=""
-                        className="w-full h-full object-cover min-h-[320px]"
+                        className="w-full h-full object-cover min-h-80"
                     />
                 </div>
 
