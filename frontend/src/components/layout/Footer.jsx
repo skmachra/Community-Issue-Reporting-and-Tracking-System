@@ -5,9 +5,7 @@ export default function Footer() {
         <footer className="border-t bg-white">
             <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
                 <div>
-                    <h3 className="font-semibold text-gray-900">
-                        CivicTrack
-                    </h3>
+                    <h3 className="font-semibold text-gray-900">CivicTrack</h3>
 
                     <p className="text-sm text-gray-500">
                         Community Issue Reporting & Tracking System
@@ -15,26 +13,20 @@ export default function Footer() {
                 </div>
 
                 <div className="flex items-center gap-6 text-sm text-gray-600">
-                    <Link
-                        href="/"
-                        className="hover:text-blue-600"
-                    >
+                    <Link href="/" className="hover:text-blue-600">
                         Home
                     </Link>
 
-                    <Link
-                        href="/dashboard"
-                        className="hover:text-blue-600"
-                    >
+                    <Link href="/dashboard" className="hover:text-blue-600">
                         Dashboard
                     </Link>
 
-                    <Link
-                        href="/report"
-                        className="hover:text-blue-600"
-                    >
+                    <Link href="/report" className="hover:text-blue-600">
                         Report Issue
                     </Link>
+                    <Link href="/privacy" className="hover:text-blue-600">Privacy</Link>
+
+                    <Link href="/terms" className="hover:text-blue-600">Terms</Link>
                 </div>
 
                 <p className="text-sm text-gray-500">
