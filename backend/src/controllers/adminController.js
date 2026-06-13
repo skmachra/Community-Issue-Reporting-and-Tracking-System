@@ -45,6 +45,7 @@ const updateReportStatus =
                 note,
                 proofImage,
                 ward,
+                visibilityStatus,
             } = req.body;
 
             const report =
@@ -67,6 +68,7 @@ const updateReportStatus =
                 status;
 
             report.ward = ward;
+            report.visibilityStatus = visibilityStatus;
 
             await report.save();
 

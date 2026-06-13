@@ -188,6 +188,7 @@ function AdminCard({ report, refresh }) {
     const [newStatus, setNewStatus] = useState(report.status);
     const [ward, setWard] = useState(report.ward || "");
     const [note, setNote] = useState("");
+    const [visibilityStatus, setVisibilityStatus] = useState(report.visibilityStatus || "")
 
     const [proofImage, setProofImage] = useState("");
 
@@ -231,6 +232,7 @@ function AdminCard({ report, refresh }) {
                 note,
                 proofImage,
                 ward,
+                visibilityStatus,
             });
 
             toast.success("Complaint updated");
