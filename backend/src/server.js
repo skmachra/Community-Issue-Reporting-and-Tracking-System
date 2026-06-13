@@ -11,7 +11,15 @@ connectDB();
 
 startEscalationJob();
 
-app.use(cors());
+app.use(
+    cors({
+        origin: [
+            "http://localhost:3000",
+            "https://community-issue-reporting-and-track.vercel.app",
+        ],
+        credentials: true,
+    }),
+);
 
 app.use(express.json());
 
