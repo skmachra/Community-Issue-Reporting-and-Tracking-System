@@ -81,6 +81,15 @@ const reportSchema = new mongoose.Schema(
             type: String,
             default: "",
         },
+        visibilityStatus: {
+            type: String,
+            enum: [
+                "Pending Review",
+                "Approved",
+                "Rejected",
+            ],
+            default: "Pending Review",
+        },
 
         createdBy: {
             type: mongoose.Schema.Types.ObjectId,

@@ -223,6 +223,14 @@ export default function ReportPage() {
                             Your current location will be captured automatically when the
                             report is submitted.
                         </div>
+                        <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-sm text-yellow-800">
+                            Reports targeting individuals,
+                            communities, vendors, or private
+                            disputes may be rejected.
+                            CivicTrack is intended only for
+                            genuine public infrastructure and
+                            safety issues.
+                        </div>
 
                         <button
                             type="submit"

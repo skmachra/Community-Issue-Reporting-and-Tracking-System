@@ -345,6 +345,18 @@ function AdminCard({ report, refresh }) {
                                 <option>Spam</option>
                             </select>
                         </div>
+                        <label className="block text-sm font-medium mb-2">Visibility Status</label>
+                        <select
+                            value={visibilityStatus}
+                            onChange={(e) => setVisibilityStatus(e.target.value)}
+                            className="w-full border border-gray-300 rounded-xl px-4 py-3 cursor-pointer focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        >
+                            <option>Pending Review</option>
+
+                            <option>Approved</option>
+
+                            <option>Rejected</option>
+                        </select>
 
                         <div>
                             <label className="block text-sm font-medium mb-2">
